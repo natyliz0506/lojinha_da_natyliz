@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lojinha Natyliz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #c597f0;
+      color: #fff;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 2em;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .carrinho {
+      background-color: #fff;
+      padding: 15px 20px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .carrinho h3 {
+      margin-top: 0;
+    }
+
+    .item-carrinho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 5px 0;
+    }
+
+    .item-carrinho button {
+      background-color: #b775f5;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .item-carrinho button:hover {
+      background-color: #a75cfd;
+    }
+
+    .produtos-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 25px;
+    }
+
+    .produto {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .produto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .produto img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .produto h2 {
+      font-size: 1.3em;
+      margin: 10px 0;
+    }
+
+    .produto p {
+      font-size: 1em;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .produto button {
+      background-color: #b073f7;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .produto button:hover {
+      background-color: #b073f7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #b775f5;
+      color: #fff;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .produtos-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .produto {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Lojinha da Natyliz🚀
+  </header>
+
+  <div class="carrinho">
+    <h3>Carrinho 🛒</h3>
+    <div id="itens-carrinho"></div>
+    <p id="total">Valor total: R$ 0,00</p>
+  </div>
+
+  <div class="produtos-container">
+    <div class="produto" data-nome="Caneca Divertida" data-preco="25">
+      <img src="https://images.unsplash.com/photo-1606813903177-fd3b74333f12?auto=format&fit=crop&w=250&q=80" alt="Caneca">
+      <h2>Caneca Divertida</h2>
+      <p>Preço: R$ 25,00</p>
+      <button>Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="produto" data-nome="Camiseta Estilosa" data-preco="50">
+      <img src="https://images.unsplash.com/photo-1593032465177-00a2c1998725?auto=format&fit=crop&w=250&q=80" alt="Camiseta">
+      <h2>Camiseta Estilosa</h2>
+      <p>Preço: R$ 50,00</p>
+      <button>Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="produto" data-nome="Boné Moderno" data-preco="35">
+      <img src="https://images.unsplash.com/photo-1600180758895-7d7c8f69e879?auto=format&fit=crop&w=250&q=80" alt="Boné">
+      <h2>Boné Moderno</h2>
+      <p>Preço: R$ 35,00</p>
+      <button>Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="produto" data-nome="Caderno Criativo" data-preco="20">
+      <img src="https://images.unsplash.com/photo-1588776814546-45b3f52a2f92?auto=format&fit=crop&w=250&q=80" alt="Caderno">
+      <h2>Caderno Criativo</h2>
+      <p>Preço: R$ 20,00</p>
+      <button>Adicionar ao Carrinho</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Lojinha da Natyliz
+  </footer>
+
+  <script>
+    const botoes = document.querySelectorAll('.produto button');
+    const itensCarrinhoDiv = document.getElementById('itens-carrinho');
+    const totalCarrinho = document.getElementById('total');
+
+    let carrinho = {};
+
+    function atualizarCarrinho() {
+      itensCarrinhoDiv.innerHTML = '';
+      let total = 0;
+      for (const [nome, info] of Object.entries(carrinho)) {
+        const itemDiv = document.createElement('div');
+        itemDiv.classList.add('item-carrinho');
+        itemDiv.innerHTML = `
+          <span>${nome} x${info.quantidade} - R$ ${(info.preco * info.quantidade).toFixed(2)}</span>
+          <button data-nome="${nome}">Remover</button>
+        `;
+        itensCarrinhoDiv.appendChild(itemDiv);
+
+        total += info.preco * info.quantidade;
+
+        // Adicionar evento de remoção
+        itemDiv.querySelector('button').addEventListener('click', (e) => {
+          const nomeItem = e.target.dataset.nome;
+          delete carrinho[nomeItem];
+          atualizarCarrinho();
+        });
+      }
+      totalCarrinho.textContent = `Valor total: R$ ${total.toFixed(2)}`;
+    }
+
+    botoes.forEach(botao => {
+      botao.addEventListener('click', () => {
+        const produto = botao.parentElement.dataset.nome;
+        const preco = parseFloat(botao.parentElement.dataset.preco);
+
+        if (carrinho[produto]) {
+          carrinho[produto].quantidade += 1;
+        } else {
+          carrinho[produto] = { preco: preco, quantidade: 1 };
+        }
+
+        atualizarCarrinho();
+      });
+    });
+  </script>
+
+</body>
+</html>
